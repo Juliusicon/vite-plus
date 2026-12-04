@@ -13,6 +13,7 @@
 
 import { dirname, join } from 'node:path';
 
+import { configNodeEnv } from './utils/config-node-env.ts';
 import { CONFIG_METADATA_ENV, DEFAULT_ENVS, resolve } from './utils/constants.ts';
 
 /**
@@ -45,6 +46,7 @@ export async function fmt(): Promise<{
       // oxfmt loads vite.config.ts only to read the `fmt` block, so skip the
       // user's Vite plugin factory (lazyPlugins) while it evaluates the config.
       [CONFIG_METADATA_ENV]: '1',
+      NODE_ENV: configNodeEnv(),
     },
   };
 }
