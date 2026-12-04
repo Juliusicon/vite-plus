@@ -65,6 +65,7 @@ import {
   confirmEsbuildMinifierMigration,
   confirmPrettierMigration,
   confirmTsxMigration,
+  confirmVarlockMigration,
   confirmOxnodeMigration,
   confirmTsNodeMigration,
   detectEsbuildMinifiers,
@@ -75,6 +76,7 @@ import {
   detectPrettierProject,
   detectTsupProject,
   detectTsxProject,
+  detectVarlockProject,
   detectOxnodeProject,
   detectTsNodeProject,
   detectVitePlusBootstrapPending,
@@ -99,6 +101,7 @@ import {
   migrateSetupVpVersion,
   migrateTsupToTsdown,
   migrateTsxToVpx,
+  migrateVarlockToVitePlus,
   migrateOxnodeToVpx,
   migrateTsNodeToVpx,
   configureYarnNodeModulesMode,
@@ -370,6 +373,7 @@ interface MigrationPlan extends MigrationSetupPlan {
   migrateTsx: boolean;
   migrateOxnode: boolean;
   migrateTsNode: boolean;
+  migrateVarlock: boolean;
   esbuildMinifiers: EsbuildMinifierPlan;
   fixBaseUrl: boolean;
   migrateNodeVersionFile: boolean;
@@ -474,6 +478,7 @@ function hasExistingVitePlusMigrationCandidates(
     detectTsxProject(workspaceInfo.rootDir, workspaceInfo.packages, runnerDetection) ||
     detectOxnodeProject(workspaceInfo.rootDir, workspaceInfo.packages, runnerDetection) ||
     detectTsNodeProject(workspaceInfo.rootDir, workspaceInfo.packages, runnerDetection) ||
+    detectVarlockProject(workspaceInfo.rootDir, workspaceInfo.packages) ||
     detectNodeVersionManagerFile(workspaceInfo.rootDir) !== undefined ||
     getFrameworkShimCandidates(workspaceInfo.rootDir, workspaceInfo.packages).length > 0
   );
@@ -539,6 +544,9 @@ async function collectMigrationPlan(
     detectOxnodeProject(rootDir, packages) && (await confirmOxnodeMigration(options.interactive));
   const migrateTsNode =
     detectTsNodeProject(rootDir, packages) && (await confirmTsNodeMigration(options.interactive));
+  // 3d. varlock Vite integration detection + prompt
+  const migrateVarlock =
+    detectVarlockProject(rootDir, packages) && (await confirmVarlockMigration(options.interactive));
 
   // 3d. esbuild minifier detection + prompt (Vite 8 no longer installs esbuild)
   const esbuildMinifierProjects = detectEsbuildMinifiers(
@@ -587,6 +595,7 @@ async function collectMigrationPlan(
     migrateTsx,
     migrateOxnode,
     migrateTsNode,
+    migrateVarlock,
     esbuildMinifiers,
     fixBaseUrl,
     migrateNodeVersionFile,
@@ -704,6 +713,9 @@ function showMigrationSummary(options: {
   }
   if (report.tsNodeMigrated) {
     log(`${styleText('gray', '•')} ts-node scripts migrated to Vite+`);
+  }
+  if (report.varlockMigrated) {
+    log(`${styleText('gray', '•')} varlock setup migrated to Vite+ (\`vp dotenv\`)`);
   }
   if (report.nodeVersionFileMigrated) {
     log(`${styleText('gray', '•')} Node version manager file migrated to .node-version`);
@@ -1012,6 +1024,11 @@ async function executeMigrationPlan(
   if (plan.migrateTsNode) {
     updateMigrationProgress('Migrating ts-node scripts');
     migrateTsNodeToVpx(workspaceInfo.rootDir, workspaceInfo.packages, report);
+  }
+  // 6d. varlock Vite integration → the integration that Vite+ adds
+  if (plan.migrateVarlock) {
+    updateMigrationProgress('Migrating varlock');
+    migrateVarlockToVitePlus(workspaceInfo.rootDir, workspaceInfo.packages, report);
   }
 
   // Earlier setup and tool migrations can abort or change the preflight inputs.
@@ -1650,6 +1667,25 @@ async function main() {
         );
         didMigrate ||= tsNodeResult.changed;
         needsInstall ||= tsNodeResult.dependencyRemoved;
+      }
+    }
+
+    if (
+      fullSetup &&
+      detectVarlockProject(workspaceInfoOptional.rootDir, workspaceInfoOptional.packages)
+    ) {
+      if (options.interactive) {
+        clearMigrationProgress();
+      }
+      if (await confirmVarlockMigration(options.interactive)) {
+        updateMigrationProgress('Migrating varlock');
+        const varlockResult = migrateVarlockToVitePlus(
+          workspaceInfoOptional.rootDir,
+          workspaceInfoOptional.packages,
+          report,
+        );
+        didMigrate ||= varlockResult.changed;
+        needsInstall ||= varlockResult.dependencyRemoved;
       }
     }
 
