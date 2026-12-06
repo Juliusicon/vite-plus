@@ -3,7 +3,7 @@ import module from 'node:module';
 import path from 'node:path';
 
 import { cac } from 'cac';
-import type { InlineConfig, ResolvedConfig, TsdownHandle } from 'vite/pack';
+import type { InlineConfig, ResolvedConfig, TsdownHandle, UserConfig } from 'vite/pack';
 import { buildWithConfigs, resolveUserConfig, globalLogger, enableDebug } from 'vite/pack';
 
 import {
@@ -14,7 +14,7 @@ import {
   withTsrsWarningSuppressed,
 } from './pack-dts.ts';
 import { expandWorkspaceConfigs } from './pack-workspace.ts';
-import { resolveViteConfig } from './resolve-vite-config.ts';
+import { hasViteConfig, resolveViteConfig } from './resolve-vite-config.ts';
 
 // Matches a `.d.ts` / `.d.mts` / `.d.cts` importer.
 const RE_DTS = /\.d\.[cm]?ts$/;
@@ -150,13 +150,44 @@ cli
           : await resolveViteConfig(process.cwd(), { traverseUp: true });
 
       const configDeps = new Set<string>();
-      if (viteConfig?.configFile) {
-        // Vite uses forward slashes, but watcher events use native path separators.
-        configDeps.add(path.normalize(viteConfig.configFile));
-        for (const dependency of viteConfig.configFileDependencies) {
-          configDeps.add(path.normalize(dependency));
+      function addConfigDeps(config: {
+        configFile?: string;
+        configFileDependencies: Array<string>;
+      }) {
+        if (config.configFile) {
+          // Vite uses forward slashes, but watcher events use native path separators.
+          configDeps.add(path.normalize(config.configFile));
+          for (const dependency of config.configFileDependencies) {
+            configDeps.add(path.normalize(dependency));
+          }
         }
       }
+      if (viteConfig) {
+        addConfigDeps(viteConfig);
+      }
+
+      // In workspace mode, each package reads the `pack` block of its own vite
+      // config, where tsdown reads the package's tsdown config.
+      async function loadPackageConfigs(packageDir: string): Promise<Array<UserConfig>> {
+        if (flags.config === false || !hasViteConfig(packageDir)) {
+          return [];
+        }
+        const packageConfig = await resolveViteConfig(packageDir);
+        addConfigDeps(packageConfig);
+        const { pack } = packageConfig;
+        if (pack === undefined) {
+          return [];
+        }
+        return Array.isArray(pack) ? pack : [pack];
+      }
+
+      // A package without its own vite config reads the workspace root config
+      // through `traverseUp`. The `pack.workspace` globs of that config are
+      // relative to the root, so `vp pack` builds only the current package with
+      // the root block. The `-W` flag still expands from the current directory.
+      const inheritsRootConfig =
+        viteConfig?.configFile !== undefined &&
+        path.resolve(path.dirname(viteConfig.configFile)) !== path.resolve(process.cwd());
 
       const configs: Array<ResolvedConfig> = [];
       const packConfigs = Array.isArray(viteConfig?.pack)
@@ -169,7 +200,11 @@ cli
       let typescriptPath: string | undefined;
       for (const packConfig of packConfigs) {
         const merged = { ...packConfig, ...flags };
-        for (const expanded of await expandWorkspaceConfigs(merged)) {
+        const expandedConfigs =
+          inheritsRootConfig && flags.workspace === undefined
+            ? [merged]
+            : await expandWorkspaceConfigs(merged, { flags, loadPackageConfigs });
+        for (const expanded of expandedConfigs) {
           // Default after merging so `pack.envPrefix` from the config file is kept.
           expanded.envPrefix ??= DEFAULT_ENV_PREFIXES;
           // When Vite+ supplies its own tsrs, the plugin's experimental notice must
