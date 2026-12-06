@@ -99,6 +99,7 @@ impl SubcommandResolver {
                         input: None,
                         output: None,
                         remote: None,
+                        units: None,
                     }),
                     envs: merge_resolved_envs_with_version(envs, resolved.envs),
                 })
@@ -122,6 +123,7 @@ impl SubcommandResolver {
                         input: None,
                         output: None,
                         remote: None,
+                        units: None,
                     }),
                     envs: merge_resolved_envs_with_version(envs, resolved.envs),
                 })
@@ -152,6 +154,7 @@ impl SubcommandResolver {
                         input: None,
                         output: None,
                         remote: None,
+                        units: None,
                     }),
                     envs: merge_resolved_envs_with_version(envs, resolved.envs),
                 })
@@ -185,6 +188,7 @@ impl SubcommandResolver {
                         ]),
                         output: None,
                         remote: None,
+                        units: None,
                     }),
                     envs: merge_resolved_envs_with_version(envs, resolved.envs),
                 })
@@ -208,6 +212,7 @@ impl SubcommandResolver {
                         input: Some(build_pack_cache_inputs()),
                         output: None,
                         remote: None,
+                        units: None,
                     }),
                     envs: merge_resolved_envs(envs, resolved.envs),
                 })
@@ -267,6 +272,7 @@ impl SubcommandResolver {
                         input: None,
                         output: None,
                         remote: None,
+                        units: None,
                     }),
                     envs: merge_resolved_envs(envs, resolved.envs),
                 })

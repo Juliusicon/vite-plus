@@ -88,6 +88,7 @@ impl CommandHandler for VitePlusCommandHandler {
                         input: Some(check_cache_inputs()),
                         output: None,
                         remote: None,
+                        units: None,
                     }),
                 )))
             }
