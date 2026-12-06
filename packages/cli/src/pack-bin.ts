@@ -14,7 +14,7 @@ import {
   withTsrsWarningSuppressed,
 } from './pack-dts.ts';
 import { expandWorkspaceConfigs } from './pack-workspace.ts';
-import { hasViteConfig, resolveViteConfig } from './resolve-vite-config.ts';
+import { findViteConfig, resolveViteConfig } from './resolve-vite-config.ts';
 
 // Matches a `.d.ts` / `.d.mts` / `.d.cts` importer.
 const RE_DTS = /\.d\.[cm]?ts$/;
@@ -72,6 +72,43 @@ function externalDtsTypeOnlyPlugin() {
         return undefined;
       },
     },
+  };
+}
+
+/**
+ * Copy of tsdown's `createConcurrencyExecutor`, which `vite/pack` does not
+ * export. tsdown's `resolveConfig` creates one executor and gives it to the
+ * `resolveUserConfig` call of each config, so `--concurrency` limits the builds
+ * of all configs together.
+ */
+function createConcurrencyExecutor(concurrency: number | undefined) {
+  if (concurrency === undefined) {
+    return <T>(task: () => Promise<T>): Promise<T> => task();
+  }
+  if (!Number.isInteger(concurrency) || concurrency < 1) {
+    throw new TypeError('`--concurrency` must be a positive integer');
+  }
+  const queue: Array<() => void> = [];
+  let active = 0;
+  return async <T>(task: () => Promise<T>): Promise<T> => {
+    if (active >= concurrency) {
+      // A task that ends gives its slot to this task, so `active` stays the same.
+      await new Promise<void>((resolve) => {
+        queue.push(resolve);
+      });
+    } else {
+      active++;
+    }
+    try {
+      return await task();
+    } finally {
+      const next = queue.shift();
+      if (next) {
+        next();
+      } else {
+        active--;
+      }
+    }
   };
 }
 
@@ -167,9 +204,17 @@ cli
       }
 
       // In workspace mode, each package reads the `pack` block of its own vite
-      // config, where tsdown reads the package's tsdown config.
+      // config, where tsdown reads the package's tsdown config. A glob that
+      // selects the root package, as in `['.', 'packages/*']`, finds the root
+      // config again. Its block is already the base of the merge, and a second
+      // merge would add every root plugin twice.
       async function loadPackageConfigs(packageDir: string): Promise<Array<UserConfig>> {
-        if (flags.config === false || !hasViteConfig(packageDir)) {
+        const packageConfigFile = flags.config === false ? undefined : findViteConfig(packageDir);
+        if (
+          packageConfigFile === undefined ||
+          (viteConfig?.configFile !== undefined &&
+            path.resolve(packageConfigFile) === path.resolve(viteConfig.configFile))
+        ) {
           return [];
         }
         const packageConfig = await resolveViteConfig(packageDir);
@@ -189,6 +234,9 @@ cli
         viteConfig?.configFile !== undefined &&
         path.resolve(path.dirname(viteConfig.configFile)) !== path.resolve(process.cwd());
 
+      // One executor for all configs, so `--concurrency` limits the builds of
+      // every pack block and every workspace package together.
+      const runConcurrently = createConcurrencyExecutor(flags.concurrency);
       const configs: Array<ResolvedConfig> = [];
       const packConfigs = Array.isArray(viteConfig?.pack)
         ? viteConfig.pack
@@ -218,7 +266,12 @@ cli
             const existingPlugins = Array.isArray(expanded.plugins) ? expanded.plugins : [];
             expanded.plugins = [...existingPlugins, externalDtsTypeOnlyPlugin()];
           }
-          const resolvedConfig = await resolveUserConfig(expanded, flags, configDeps);
+          const resolvedConfig = await resolveUserConfig(
+            expanded,
+            flags,
+            configDeps,
+            runConcurrently,
+          );
           for (const config of resolvedConfig) {
             config.configDeps.forEach((dep) => configDeps.add(dep));
             // tsdown has resolved declaration enablement, including inference from package.json.
@@ -252,6 +305,9 @@ cli
         // Mirrors tsdown's `resolveConfig`, so a `--filter` that matches nothing
         // or a workspace without buildable packages is not a silent no-op build.
         throw new Error('No valid configuration found.');
+      }
+      if (flags.concurrency !== undefined && configs.some((config) => config.watch)) {
+        globalLogger.warn('`--concurrency` is not supported in watch mode and will be ignored.');
       }
       if (tsrsNotice) {
         tsrsNotice.config.logger.info(tsrsNotice.message());
