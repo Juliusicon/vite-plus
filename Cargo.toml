@@ -194,7 +194,7 @@ dunce = "1.0.5"
 fast-glob = "1.1.0"
 flate2 = { version = "1.1.10", features = ["zlib-rs"] }
 form_urlencoded = "1.2.2"
-fspy = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
+fspy = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
 futures = "0.3.32"
 futures-util = "0.3.31"
 glob = "0.3.3"
@@ -309,16 +309,16 @@ vp_setup = { path = "crates/vp_setup" }
 vp_shared = { path = "crates/vp_shared" }
 vp_static_config = { path = "crates/vp_static_config" }
 vp_toolchain = { path = "crates/vp_toolchain" }
-vt = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
-vt_casefold = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
-vt_path = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
-vt_powershell = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
-vt_pty_terminal_test = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
-vt_pty_terminal_test_client = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
-vt_select = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
-vt_snapshot_test = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
-vt_str = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
-vt_workspace = { git = "https://github.com/Juliusicon/vite-task.git", rev = "447d727919ce86ea20cc58c40513cceb6068a2f8" }
+vt = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
+vt_casefold = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
+vt_path = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
+vt_powershell = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
+vt_pty_terminal_test = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
+vt_pty_terminal_test_client = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
+vt_select = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
+vt_snapshot_test = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
+vt_str = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
+vt_workspace = { git = "https://github.com/Juliusicon/vite-task.git", rev = "8d373862556da08ffc11d8bbb5092588a3bf2023" }
 walkdir = "2.5.0"
 webpki-root-certs = "1.0.10"
 which = "8.0.6"
