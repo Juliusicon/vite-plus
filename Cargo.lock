@@ -2133,7 +2133,7 @@ dependencies = [
 [[package]]
 name = "fspy"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "allocator-api2",
  "anyhow",
@@ -2169,7 +2169,7 @@ dependencies = [
 [[package]]
 name = "fspy_client_unix"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "allocator-api2",
  "anyhow",
@@ -2186,7 +2186,7 @@ dependencies = [
 [[package]]
 name = "fspy_detours_sys"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "cc",
  "winapi",
@@ -2195,7 +2195,7 @@ dependencies = [
 [[package]]
 name = "fspy_nostd"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "atoi",
  "bitflags 2.13.2",
@@ -2209,7 +2209,7 @@ dependencies = [
 [[package]]
 name = "fspy_nostd_alloc"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "allocator-api2",
  "bump-scope",
@@ -2219,7 +2219,7 @@ dependencies = [
 [[package]]
 name = "fspy_preload_unix"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "allocator-api2",
  "ctor",
@@ -2237,7 +2237,7 @@ dependencies = [
 [[package]]
 name = "fspy_preload_windows"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "allocator-api2",
  "constcat",
@@ -2257,7 +2257,7 @@ dependencies = [
 [[package]]
 name = "fspy_seccomp_unotify"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "futures-util",
  "libc",
@@ -2274,7 +2274,7 @@ dependencies = [
 [[package]]
 name = "fspy_shared"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "allocator-api2",
  "bstr",
@@ -2295,7 +2295,7 @@ dependencies = [
 [[package]]
 name = "fspy_shared_unix"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "allocator-api2",
  "anyhow",
@@ -2315,7 +2315,7 @@ dependencies = [
 [[package]]
 name = "fspy_shm"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "fspy_nostd",
  "windows-sys 0.61.2",
@@ -8718,7 +8718,7 @@ checksum = "5c3082ca00d5a5ef149bb8b555a72ae84c9c59f7250f013ac822ac2e49b19c64"
 [[package]]
 name = "vt"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "anstream",
  "anyhow",
@@ -8781,7 +8781,7 @@ dependencies = [
 [[package]]
 name = "vt_casefold"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "ref-cast",
  "serde",
@@ -8790,7 +8790,7 @@ dependencies = [
 [[package]]
 name = "vt_client"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "rustc-hash",
  "vt_casefold",
@@ -8804,7 +8804,7 @@ dependencies = [
 [[package]]
 name = "vt_client_napi"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "napi",
  "napi-build",
@@ -8816,7 +8816,7 @@ dependencies = [
 [[package]]
 name = "vt_glob"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "globset",
  "thiserror 2.0.21",
@@ -8826,7 +8826,7 @@ dependencies = [
 [[package]]
 name = "vt_graph"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -8851,7 +8851,7 @@ dependencies = [
 [[package]]
 name = "vt_graph_ser"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "petgraph",
  "serde",
@@ -8860,7 +8860,7 @@ dependencies = [
 [[package]]
 name = "vt_ipc_shared"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "rustc-hash",
  "vt_ipc_str",
@@ -8870,7 +8870,7 @@ dependencies = [
 [[package]]
 name = "vt_ipc_str"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "allocator-api2",
  "bumpalo",
@@ -8883,7 +8883,7 @@ dependencies = [
 [[package]]
 name = "vt_materialized_artifact"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "libc",
  "tempfile",
@@ -8893,7 +8893,7 @@ dependencies = [
 [[package]]
 name = "vt_materialized_artifact_macros"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -8904,7 +8904,7 @@ dependencies = [
 [[package]]
 name = "vt_path"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "diff-struct",
  "os_str_bytes",
@@ -8919,7 +8919,7 @@ dependencies = [
 [[package]]
 name = "vt_plan"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -8948,7 +8948,7 @@ dependencies = [
 [[package]]
 name = "vt_powershell"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "vt_path",
  "which",
@@ -8957,7 +8957,7 @@ dependencies = [
 [[package]]
 name = "vt_pty_terminal"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "anyhow",
  "portable-pty",
@@ -8967,7 +8967,7 @@ dependencies = [
 [[package]]
 name = "vt_pty_terminal_test"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "anyhow",
  "portable-pty",
@@ -8978,7 +8978,7 @@ dependencies = [
 [[package]]
 name = "vt_pty_terminal_test_client"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "base64 0.22.1",
  "getrandom 0.4.3",
@@ -8988,7 +8988,7 @@ dependencies = [
 [[package]]
 name = "vt_remote_cache"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -9009,7 +9009,7 @@ dependencies = [
 [[package]]
 name = "vt_select"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "anyhow",
  "crossterm",
@@ -9020,7 +9020,7 @@ dependencies = [
 [[package]]
 name = "vt_server"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "futures",
  "rustc-hash",
@@ -9040,7 +9040,7 @@ dependencies = [
 [[package]]
 name = "vt_shell"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "brush-parser",
  "serde",
@@ -9052,7 +9052,7 @@ dependencies = [
 [[package]]
 name = "vt_snapshot_test"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "serde",
  "serde_json",
@@ -9062,7 +9062,7 @@ dependencies = [
 [[package]]
 name = "vt_socket_ipc"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "nix 0.31.3",
  "tempfile",
@@ -9075,7 +9075,7 @@ dependencies = [
 [[package]]
 name = "vt_str"
 version = "0.1.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "compact_str 0.9.1",
  "diff-struct",
@@ -9086,7 +9086,7 @@ dependencies = [
 [[package]]
 name = "vt_workspace"
 version = "0.0.0"
-source = "git+https://github.com/Juliusicon/vite-task.git?rev=5ec2160c889450d8bfa05e11c8aa5dbf52ee6595#5ec2160c889450d8bfa05e11c8aa5dbf52ee6595"
+source = "git+https://github.com/Juliusicon/vite-task.git?rev=d099f4f4148dcb3f598a198eba39c8aadd2976c7#d099f4f4148dcb3f598a198eba39c8aadd2976c7"
 dependencies = [
  "clap",
  "petgraph",
